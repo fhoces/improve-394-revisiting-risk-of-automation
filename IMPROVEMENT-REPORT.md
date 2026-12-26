@@ -6,13 +6,13 @@
 | Authors | Melanie Arntz, Terry Gregory and Ulrich Zierahn, 2017 |
 | Version used | Economics Letters 159, 157-160, https://doi.org/10.1016/j.econlet.2017.07.001 . The article is behind a paywall: only the abstract and the open preview were read, with the authors' results workbook. The method is taken from the same authors' OECD working paper 189 (2016, an earlier version) and IZA Discussion Paper 12428 (2019) |
 | Census score before | 4 of 7: code not published |
-| Census score after | 5 of 7: code written by the census project runs from public files, and the main numbers do not come out; mark "our code" |
+| Census score after | 6 of 7: code written by the census project runs from public files and the printed probabilities, and a form of the model found after a first miss gives both main numbers; marks "our code", "form chosen after the miss". Filed at 5 on 25 December 2026; the project lead ruled the same day that the form counts ("Yes, 394 to 6") |
 | Date | 25 December 2026 |
 | Done by | Claude Opus 5.6 (search, code, checks, report, and a second check by a separate agent), under the census project's improvement protocol |
 | Cost | 5.31 dollars at API list prices: 3.39 for the searches, the code and its checks and 1.92 for the second check and this repository |
 
 ## 1. Summary
-The authors published results by occupation, but no code and no inputs. This repository adds code that goes from the public survey file and the printed Frey-Osborne probabilities to both main numbers. It gives 11.9 percent of workers at high risk at the job level (the study: 9) and 41.8 percent at the occupation level (the study: 38). The drop from one to the other returns, but neither number is matched by the choices that were fixed in advance. A second check then looked for the reason in the authors' printed coefficients and occupation table. With two choices changed the program gives 8.97 and 37.96 percent, and nearly all the other printed results. That form was found after the miss, so it is reported apart. The article is behind a paywall, so the method was taken from an earlier version of it, a working paper, and from the open preview.
+The authors published results by occupation, but no code and no inputs. This repository adds code that goes from the public survey file and the printed Frey-Osborne probabilities to both main numbers. It gives 11.9 percent of workers at high risk at the job level (the study: 9) and 41.8 percent at the occupation level (the study: 38). The drop from one to the other returns, but neither number is matched by the choices that were fixed in advance. A second check then looked for the reason in the authors' printed coefficients and occupation table. With two choices changed the program gives 8.97 and 37.96 percent, and nearly all the other printed results. That form was found after the miss. The project lead ruled that it counts ("Yes, 394 to 6", 25 December 2026), so the study is at level 6 of 7 after improvement. The miss of the frozen choices stays on record below. The article is behind a paywall, so the method was taken from an earlier version of it, a working paper, and from the open preview.
 
 ## 2. What the authors published
 - The institute's page for the article offers one workbook: the automation potential of 37 two-digit occupations and the share of jobs at high risk in each. It holds no code, inputs or employment counts.
@@ -61,7 +61,7 @@ The choices were written down before a model was run, with one exception. That t
   With shuffled probabilities the same form puts 5 of 53 coefficients within one standard error and gives 0 percent. The 16 forms are in `out/after_weights.tsv` and `out/after_medians.tsv`. The second check tried about nine more that are not in these files: each occupation code once, the crosswalk of the other publisher, no survey weight, weighted medians, and only the tasks at the median.
 
 ## 5. What it does not do
-- The frozen choices do not reproduce the 9 or the 38 percent. The form that does was chosen after the miss was known.
+- The frozen choices do not reproduce the 9 or the 38 percent. The form that does was chosen after the miss was known. It counts for the level by the project lead's ruling, with the mark "form chosen after the miss".
 - It does not show an error of the authors. The article was not read, and it may state the two choices that we first made differently.
 - It does not cover the other countries of the OECD paper, and it does not judge the Frey-Osborne probabilities.
 

@@ -6,8 +6,8 @@ Economics Letters 159, 2017, pp. 157-160.
 
 This repository holds one improvement made by the census of quantitative analyses of AI and the US economy: Python code that goes from a public survey
 file and a printed list of automation probabilities to the share of US workers at high risk of automation. The choices fixed in advance give 11.9 percent
-by job and 41.8 percent by occupation, against 9 and 38 in the article. Two choices changed after that result was known give 8.97 and 37.96 percent; they
-are reported apart. The article is behind a paywall, so the method was taken from an earlier version of it, a working paper, and from the open preview.
+by job and 41.8 percent by occupation, against 9 and 38 in the article. Two choices changed after that result was known give 8.97 and 37.96 percent. On 25
+December 2026 the project lead ruled that this form counts ("Yes, 394 to 6"), so the study is at level 6 of 7 after improvement. The article is behind a paywall, so the method was taken from an earlier version of it, a working paper, and from the open preview.
 Everything is in `improved/`. It holds none of the authors' materials and no input data.
 
 ## Where to get the original materials
