@@ -1,0 +1,10 @@
+run	job	job_w	occ	occ_w	n_occ
+frozen	11.91	12.28	41.84	43.18	3504.00
+sens: medians over all employed	11.91	12.28	43.69	45.20	3504.00
+sens: means in place of medians	11.91	12.28	3.17	3.40	3504.00
+sens: y in percent inside the density	24.06	24.19	47.43	48.56	3504.00
+sens: unique SOC codes	14.26	14.78	41.84	43.18	3504.00
+sens: crosswalk of the IBS	12.10	12.43	41.84	43.18	3504.00
+sens: no survey weight in the fit	11.95	12.09	36.59	37.34	3504.00
+test: probabilities shuffled	0.00	0.00	0.00	0.00	3504.00
+test: no model, mean probability	27.09				

@@ -1,0 +1,5 @@
+closest to Table 3: probit, density of (linear index - y); 53 of 53 coefficients within one printed standard error, mean gap 0.0079
+job level 8.97 percent (paper 9); mean 37.8 (paper 38), median 34.8 (paper 35)
+closest to the workbook: all employed, each variable where it is answered, median, lower group at a tie; 35 of 37 potentials within .005; occupation level 37.96 percent (paper 38)
+high-risk workers by occupation: same count in 29 of 31 occupations, 175 against 175
+test, probabilities shuffled: 5 of 53 coefficients within one printed standard error, job level 0.00 percent; must miss: PASSED

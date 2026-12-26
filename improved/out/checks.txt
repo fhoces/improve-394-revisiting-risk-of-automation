@@ -1,0 +1,21 @@
+employed with a 2-digit occupation 3507; complete cases 2041
+model: 55849 duplicates, 53 coefficients, 7 rounds
+A job level: 11.91 percent (paper 9) FAILED; with survey weights 12.28
+B occupation level: 41.84 percent (paper 38) FAILED; with survey weights 43.18; workers 3504
+C1 Table 2: 41 of 42 means within .001 (scores within .01 percent) FAILED; others: num
+C2 Table 3: 3 of 53 coefficients within .001; 13 within one printed standard error; same sign 42 of 42 significant; correlation 0.9937
+C3 workbook, potential by occupation: 37 occupations, mean gap 0.0457, largest 0.1881 (ISCO 92); same side of .70 in 32
+C4 workbook, high-risk workers by occupation: 235 against 175; same count in 12 of 31 occupations; 8 in the censored ones
+C5 occupation-based approach of footnote 4: 39.4 percent of workers, no number printed
+                                     run    job  job_w    occ  occ_w   n_occ
+0                                 frozen  11.91  12.28  41.84  43.18  3504.0
+1        sens: medians over all employed  11.91  12.28  43.69  45.20  3504.0
+2        sens: means in place of medians  11.91  12.28   3.17   3.40  3504.0
+3  sens: y in percent inside the density  24.06  24.19  47.43  48.56  3504.0
+4                 sens: unique SOC codes  14.26  14.78  41.84  43.18  3504.0
+5             sens: crosswalk of the IBS  12.10  12.43  41.84  43.18  3504.0
+6      sens: no survey weight in the fit  11.95  12.09  36.59  37.34  3504.0
+7           test: probabilities shuffled   0.00   0.00   0.00   0.00  3504.0
+8       test: no model, mean probability  27.09    NaN    NaN    NaN     NaN
+test: probabilities shuffled: job level 0.00, misses 9 as it must PASSED
+test: no model, mean probability: job level 27.09, misses 9 as it must PASSED

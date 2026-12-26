@@ -1,0 +1,7 @@
+file	address	date	sha256
+prgusap1_2012.csv	https://webfs.oecd.org/piaac/cy1-puf-data/CSV/prgusap1_2012.csv	2026-12-25	c7ae6987755fd21ea52b9205e271ca5f64fd4db32fbb79bb52630afdc6be94d7
+frey_osborne_2013.pdf	https://www.oxfordmartin.ox.ac.uk/downloads/academic/The_Future_of_Employment.pdf	2026-12-25	1d0ef561ebef9ececda63403a40860aa172be953fe2b050d27de8987c9e852fc
+isco_soc_crosswalk.xlsx	https://www.bls.gov/soc/isco_soc_crosswalk.xls (US Bureau of Labor Statistics, ISCO-08 to 2010 SOC, December 2010; the site refuses scripts, so the copy used is the one in the public replication package of "Measuring the occupational impact of AI", Tolan and others)	2026-12-10	4395e4afd9da5555e0ede821ad32dd113e1f98a0515df486d3ea4cb7db81ab3c
+ibs_soc10_isco08.dta	https://ibs.org.pl/wp-content/uploads/2022/11/onetsoc_to_isco_cws_ibs-2.zip (soc10_isco08.dta in it)	2026-12-25	ba625e7e30b9d492d9857ebf5693a87a3ea715352f07d2e9070d2e1f94cc5791
+oecd_wp189.pdf	OECD Social, Employment and Migration Working Paper 189, doi 10.1787/5jlz9h56dvq7-en (copy filed by the census on 25 November 2026)	2026-11-25	42688a0c13f6c6ac1efc90bfbe7098b5d987f282e23e71d2db67e6f775ec6d8b
+Results_EL_occupations.xlsx	https://www.zew.de/fileadmin/FTP/div/Results_EL_occupations.xlsx (saved by the census on 18 November 2026; checks only)	2026-11-18	eb468139592d52543220b0e4b847f1e00d73834b2504e1697d64b7b83dd99906

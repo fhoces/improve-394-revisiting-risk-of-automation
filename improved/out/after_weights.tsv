@@ -1,0 +1,9 @@
+link	weight_rule	rounds	table3_mean_gap	table3_within_one_se	job_level	mean	median
+probit	density of (linear index - y)	12	0.008	53	8.966	37.782	34.819
+probit	density of (probability - y)	7	0.113	37	11.416	42.140	40.422
+probit	no update, 1/J	1	0.131	34	9.603	42.230	40.771
+probit	inverse of the density	7	0.154	31	8.476	42.336	41.049
+logit	inverse of the density	7	0.466	19	8.721	42.402	40.801
+logit	no update, 1/J	1	0.532	15	9.946	42.294	40.532
+logit	density of (probability - y)	7	0.603	13	11.906	42.200	40.109
+logit	density of (linear index - y)	19	0.968	6	12.690	37.104	32.147

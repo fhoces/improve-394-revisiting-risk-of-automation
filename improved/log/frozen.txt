@@ -1,0 +1,61 @@
+FROZEN BEFORE ANY MODEL WAS RUN. Fri Dec 25 12:26:14 PST 2026
+Study 394, Arntz, Gregory, Zierahn, "Revisiting the risk of automation", Economics Letters 159 (2017), 157-160.
+
+MAIN NUMBERS (abstract): [words of the abstract left out here].
+ A. job level: 9 percent of US workers have a predicted automation potential of at least 0.70.
+ B. occupation level: 38 percent of US workers have a potential of at least 0.70 when every worker gets the median job of his or her occupation.
+MATCH RULE: A must round to 9 and B must round to 38 (two whole-percent numbers). Both must hold. A alone holds "in part".
+
+THE ARTICLE WAS NOT READ (closed; the author's own upload at ResearchGate refused the script). The method comes from
+ [O] the companion paper by the same authors, OECD Social, Employment and Migration Working Paper 189 (2016): section on the task-based approach (pp. 12-15), Annex A Table 2, Annex B Table 3, footnotes 3 and 4;
+ [I] the same authors, IZA Discussion Paper 12428 (2019), p. 4, which says how the 38 was made: median task structures by occupation, put into the estimated model [quotation left out here];
+ [W] the authors' results workbook for the article (institute page).
+
+INPUTS (sha256)
+1d0ef561ebef9ececda63403a40860aa172be953fe2b050d27de8987c9e852fc  frey_osborne_2013.pdf
+4395e4afd9da5555e0ede821ad32dd113e1f98a0515df486d3ea4cb7db81ab3c  isco_soc_crosswalk.xlsx
+c7ae6987755fd21ea52b9205e271ca5f64fd4db32fbb79bb52630afdc6be94d7  prgusap1_2012.csv
+ prgusap1_2012.csv  https://webfs.oecd.org/piaac/cy1-puf-data/CSV/prgusap1_2012.csv  (US public-use file, survey of 2012, listed 7 Nov 2016)
+ frey_osborne_2013.pdf  https://www.oxfordmartin.ox.ac.uk/downloads/academic/The_Future_of_Employment.pdf  appendix table, 702 probabilities as printed
+ isco_soc_crosswalk.xlsx  US Bureau of Labor Statistics, ISCO-08 to 2010 SOC (https://www.bls.gov/soc/isco_soc_crosswalk.xls refuses a script; the copy comes from a public replication package)
+ Results_EL_occupations.xlsx  https://www.zew.de/fileadmin/FTP/div/Results_EL_occupations.xlsx  used for checks only, never by the model
+
+SAMPLE
+ 1. Employed (C_D05 = 1) with a 2-digit ISCO-08 code between 11 and 96 (ISCO2C): 3507 workers. Armed forces, missing and 1-digit codes out ([O] par. 24).
+ 2. Model sample: complete cases of every variable below: 2041 workers. [O] is silent on missing answers. Settled by [W]: the shares by occupation there are fractions with exactly these 2041 workers' counts as denominators, all occupations.
+VARIABLES ([O] Annex A; codes confirmed by the means, minima and maxima of Table 2)
+ y: the Frey-Osborne probability (0 to 1) of each SOC code. One duplicate for each row of the crosswalk (4-digit ISCO x SOC) whose ISCO code starts with the worker's 2 digits and whose SOC code is in the printed list, exact 6-digit match. Not unique SOC codes: Table 2, taken over the duplicates, fits the rows (women .472, literacy 277.45) and not the unique codes (.478, 278.00).
+ gender = GENDER_R-1. Age: dummies of AGEG5LFS 2..10, base 1. Education of B_Q01A: 1-4 low (base), 5-11 medium, 12-14 high, 15 missing. Literacy, numeracy, problem solving: mean of the 10 plausible values.
+ sector: D_Q03 > 1. Firm size of D_Q06A: 1 base, 2-4, 5. Responsibility D_Q08A-1. Educational requirement: D_Q12A >= 11 (15 missing). Experience: D_Q12C >= 5. Payment: D_Q16A in 5,6. Income: YEARLYINCPR >= 5. Not challenged F_Q07A-1. Training F_Q07B-1. Level of computer use: G_Q06 > 1. Cooperating: F_Q01B, 1 to 5, linear.
+ Computer use at work is not in Table 3 and is constant in the model sample.
+ Tasks: answer 1 = 0, 2 = 1/30, 3 = 1/7, 4 = 4/7, 5 = 1. [O] prints 1/30 and 1/7 "and so on"; 4/7 is the only tried value (of .2, .233, .286, .429, .5, .571) that gives the maxima of Table 2 (.269, .342). Each divided by the worker's sum over all 39 task questions F_Q02A-E, F_Q03A-C, F_Q04A-B, F_Q05A-B, F_Q06B-C, G_Q01A-H, G_Q02A-D, G_Q03B,C,D,F,G,H, G_Q05A,C-H. A missing answer among the 14 tasks that are not regressors counts as 0 in the sum. The 25 regressors are those of Table 3.
+MODEL ([O] par. 23, footnote 3)
+ Fractional logit (GLM, binomial, logit link) on the duplicates, weight = w_ij x SPFWT0. Start w = 1/J. Then w_ij = phi(yhat_i - y_ij)/sum_j phi(yhat_i - y_ij), phi the standard normal density, y as a fraction (0 to 1) as it enters the model. Repeat until the largest change of a weight is below 1e-8. "Replication weight" is read as the final survey weight SPFWT0.
+NUMBERS
+ A = plain share (no survey weight) of the 2041 workers with yhat >= 0.70.
+ B: for each 2-digit occupation the plain median, over its workers in the model sample, of every regressor (scores, shares, 0/1 and 1-5 variables: ordinary median; age, education and firm size: median of the group number, the lower group at a tie, then dummies). yhat at these medians with the same coefficients. B = plain share, among all employed workers of sample 1 whose occupation has a value (3504), of those in occupations with yhat >= 0.70.
+ Plain shares: the shares in [W] are plain counts. For B, the occupation values printed in [W] give 38.0 percent over the 3504 without weights, 39.2 with weights, 28 over the 2041. I computed this from [W] before freezing.
+ Shares with survey weights are reported beside both.
+OTHER CHECKS (reported whatever they give)
+ C1 Table 2: means of the variables. C2 Table 3: coefficients; count within one printed standard error, and within .001. C3 [W] column 2: potential by occupation, mean and largest gap. C4 [W] column 3: number of high-risk workers by occupation.
+ C5 [O] footnote 4: occupation-based figure, no number printed, reported only.
+TESTS THAT MUST FAIL THE MATCH: probabilities shuffled over the SOC codes (seed 394); no model, mean of the probabilities by occupation used for A; a missing input file must stop the run.
+SENSITIVITY, set now: y in percent inside phi; unique SOC codes; no survey weight in the fit; medians over all employed; means in place of medians.
+ALREADY SEEN: 9 and 38; Table 3 (coefficients); the workbook with the potential and share by occupation. From the workbook the published count of high-risk workers is 175 in the uncensored occupations plus 0 to 32 in the censored ones, so 8.6 to 10.1 percent.
+ No fitted model of ours has been seen.
+
+ADDED Fri Dec 25 12:35:42 PST 2026, AFTER THE FIRST FULL RUN (result of the frozen choices: A 11.91, B 41.84, both a miss; that result stands as the frozen result).
+ Forgotten above: the link function was not listed as a choice. [O] says only "the Generalized Linear Model by Papke and Wooldridge (1996)" and names no link. I had written logit without saying that it was open.
+ What the first run shows: our 53 coefficients have the signs of Table 3 and are all about 1.6 times as large, and our standard errors too (1.6 to 1.75 times). That is the known ratio of a logit to a probit.
+ DIAGNOSTIC, planned before it is run: the link (logit, probit) x the unit of y in the density (fraction, percent) x the survey weight in the fit (yes, no) x duplicates (crosswalk rows, unique codes), 16 runs.
+ The judge is the printed Table 3 alone (number of coefficients that round to the printed three decimals), never the 9 or the 38. A and B of the best run are reported as a diagnostic, whatever they are.
+
+ADDED Fri Dec 25 15:53:30 PST 2026, after both runs above. CHANGE OF AN INPUT, for its source and not for its result: bls.gov refuses the script, and the crosswalk used so far was a copy of the Bureau's file out of another study's package.
+ It is replaced by soc10_isco08.dta of the Institute for Structural Research (IBS), https://ibs.org.pl/wp-content/uploads/2022/11/onetsoc_to_isco_cws_ibs-2.zip , sha256 ba625e7e30b9d492d9857ebf5693a87a3ea715352f07d2e9070d2e1f94cc5791.
+ The two lists share 1122 pairs. Only in the earlier copy: 3 pairs (0211, 0315 and 3259). Only in the IBS file: 9 pairs (19-2099 under 2111-2114, 53-2022 under 3151-3155). Nothing else changes. Earlier results stay in log/before_1553.
+ The runs were cut at 12:42 by a mistake of ours in another folder; both programs are therefore run again.
+ The diagnostic's judge (coefficients equal at three decimals) proved useless: 0 to 3 of 53 in all 16 runs. The mean absolute gap to Table 3 is reported instead; it was in the table from the start.
+
+ADDED Fri Dec 25 16:43:37 PST 2026 by the second check. The change of 15:53 was taken back the same afternoon: the crosswalk frozen at 12:26, the Bureau's table as a public replication package holds it, is again the input of the main run (11.91 and 41.84).
+ The table of the IBS is used for one sensitivity run (12.10 and 41.84). The choices frozen at 12:26 are unchanged. A second version by a separate agent, written from this file, gives 11.91 and 41.84.
+ The same second check then looked for the cause of the miss, with Table 3 and the workbook's potentials as the only judges: probit with the linear index in the weights, and the median job over all employed, give 8.97 and 37.96. Found after the result: code/after_the_miss.py. The frozen result stays 11.91 and 41.84.

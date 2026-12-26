@@ -1,0 +1,20 @@
+choice	default	place in the papers
+Method	the companion OECD paper, an earlier version of the article	the article is behind a paywall; its open preview names a fractional response model
+Definition of the 38 percent	every regressor at the median of the 2-digit occupation, same coefficients	IZA Discussion Paper 12428, p. 4 (median task structures); that the other regressors take the median too is our reading, and it fits the workbook, which prints one potential for each occupation
+Missing answers	complete cases, 2041 workers	not stated; the shares in the authors' workbook have these counts as denominators
+Workers behind each number	2041 for the 9 percent, 3504 for the 38 percent, plain shares	not stated; the workbook's shares are plain counts and its potentials give 38.0 percent over the 3504
+Occupation match	one line for each 4-digit ISCO by SOC pair	OECD paper, par. 23; pairs and not unique codes because Table 2 fits the pairs
+Crosswalk	US Bureau of Labor Statistics, ISCO-08 to SOC 2010; the edition of the Institute for Structural Research as a sensitivity run (12.10 and 41.84 percent)	not named in the paper
+SOC codes of the printed list absent from the crosswalk	left out, exact match only	not stated
+Two crosswalk lines with a 3-digit group code (211 and 315)	read by their first two digits, 21 and 31	not stated; the titles in the crosswalk are those of the groups
+Task answers to work time	0, 1/30, 1/7, 4/7, 1	OECD paper, par. 58 prints 1/30 and 1/7; 4/7 gives the maxima of Table 2
+Sum of the task times	all 39 task questions; a missing answer outside the 25 regressors counts as 0	OECD paper, par. 58 says all tasks
+Skill scores	mean of the 10 plausible values	not stated; fits the minimum and maximum of Table 2
+Cut-offs of the recoded variables	education, experience, payment, income as in code/run_all.py	OECD paper, par. 57; income is given there in six groups, Table 2 shows a 0/1 variable that fits percentile 75 and above
+Link function	logit in the frozen run (noted as an open choice only after that run); probit in the diagnostic	OECD paper, par. 23 names no link; Table 3 points to a probit
+Unit of the probability in the density	fraction, 0 to 1	OECD paper, footnote 3, does not say
+Survey weight	final weight SPFWT0 in the fit	OECD paper, par. 23: 'replication weight'
+End of the rounds	largest change of a weight below 1e-8	OECD paper: until the weights converge
+Median of a group number (age, education, firm size)	lower group at a tie	not stated
+Prediction in the weights	predicted probability in the frozen run; the linear index after the miss	OECD paper, par. 23 and footnote 3, names no scale; Table 3 returns with the linear index of a probit
+Workers behind the median job	the 2041 of the model in the frozen run; all employed after the miss	not stated; the workbook's potentials return with all employed

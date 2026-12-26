@@ -1,0 +1,9 @@
+sample	typical_job	workbook_mean_gap	workbook_largest_gap	workbook_within_005	occupation_level
+all employed, each variable where it is answered	median, lower group at a tie	0.0015	0.0193	35	37.9566
+all employed, each variable where it is answered	median, upper group at a tie	0.0033	0.0360	34	38.9269
+all employed, each variable where it is answered	median of every dummy	0.0252	0.0582	2	30.6221
+model sample, 2041	median, upper group at a tie	0.0378	0.1845	6	31.5925
+model sample, 2041	median, lower group at a tie	0.0406	0.2377	6	31.5925
+model sample, 2041	median of every dummy	0.0551	0.2249	2	18.2934
+all employed, each variable where it is answered	mean	0.1235	0.2700	0	1.3128
+model sample, 2041	mean	0.1421	0.2948	1	1.3128
